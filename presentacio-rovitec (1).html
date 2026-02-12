@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Rovitec Consulting - Magik Consulting</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Starfield Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Slide Container */
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        /* Content */
+        .content {
+            max-width: 1200px;
+            width: 90%;
+            max-height: 85vh;
+            padding: 50px 60px;
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #16a34a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 30px 0 15px 0;
+            color: #e0e0e0;
+            border-left: 3px solid #16a34a;
+            padding-left: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Bullets */
+        .bullet-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .bullet-list li {
+            padding: 15px 0 15px 40px;
+            position: relative;
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #d0d0d0;
+            font-weight: 300;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bullet-list li:last-child {
+            border-bottom: none;
+        }
+
+        .bullet-list li:before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #16a34a;
+            font-size: 1.2em;
+        }
+
+        /* Pain Points */
+        .pain-point {
+            background: rgba(255, 50, 50, 0.05);
+            border-left: 3px solid #ff5050;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-weight: 400;
+        }
+
+        .pain-point:before {
+            content: "⚠";
+            margin-right: 10px;
+            color: #ff5050;
+        }
+
+        /* Solution Points */
+        .solution-point {
+            background: rgba(22, 163, 74, 0.05);
+            border-left: 3px solid #16a34a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-weight: 400;
+        }
+
+        .solution-point:before {
+            content: "✓";
+            margin-right: 10px;
+            color: #16a34a;
+            font-weight: 700;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .kpi-card {
+            background: rgba(40, 40, 40, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            background: rgba(50, 50, 50, 0.5);
+            border-color: rgba(22, 163, 74, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .kpi-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #16a34a;
+            margin-bottom: 10px;
+        }
+
+        .kpi-label {
+            color: #a0a0a0;
+            font-size: 0.9em;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: rgba(22, 163, 74, 0.05);
+            border: 1px solid rgba(22, 163, 74, 0.2);
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .highlight-box p {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box .sub {
+            font-size: 0.9em;
+            color: #a0a0a0;
+            font-weight: 400;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .pricing-box {
+            background: rgba(30, 30, 30, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-box.recommended {
+            border-color: #16a34a;
+            background: rgba(22, 163, 74, 0.05);
+            position: relative;
+            transform: scale(1.03);
+        }
+
+        .pricing-box.recommended:before {
+            content: "RECOMENDADO";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #16a34a;
+            color: #000;
+            padding: 5px 20px;
+            font-size: 0.7em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .pricing-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(22, 163, 74, 0.5);
+        }
+
+        .pricing-label {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .pricing-amount {
+            font-size: 3em;
+            font-weight: 900;
+            color: #16a34a;
+            margin: 20px 0;
+        }
+
+        .pricing-detail {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            color: #d0d0d0;
+            font-size: 1em;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            color: #16a34a;
+            margin-right: 10px;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(22, 163, 74, 0.2);
+            border-color: #16a34a;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #16a34a;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .dot:hover {
+            background: rgba(22, 163, 74, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div id="stars" class="stars"></div>
+
+    <div class="slide-container">
+        <!-- SLIDE 1: PORTADA -->
+        <div class="slide active" data-slide="0">
+            <div class="content" style="text-align: center;">
+                <h1>Automatització per Rovitec Consulting</h1>
+                <p class="subtitle">Pressupostos i calendaris sense gestió manual</p>
+                
+                <div style="margin-top: 80px;">
+                    <p style="color: #808080; font-size: 1.1em;">Proposta preparada per:</p>
+                    <p style="color: #ffffff; font-size: 1.4em; font-weight: 600; margin-top: 10px;">Rovitec Consulting SL</p>
+                </div>
+
+                <div style="margin-top: 100px;">
+                    <p style="color: #808080; font-size: 0.9em;">Magik Consulting</p>
+                    <p style="color: #808080; font-size: 0.9em; margin-top: 10px;">Febrer 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: SITUACIÓN ACTUAL -->
+        <div class="slide" data-slide="1">
+            <div class="slide-number">Situació / 8</div>
+            <div class="content">
+                <h2>Situació Actual</h2>
+                <p class="subtitle">El que està passant ara</p>
+
+                <div style="max-width: 900px; margin: 40px auto;">
+                    <div class="pain-point">
+                        <strong>Pressupostos manual</strong><br/>
+                        <span style="color: #a0a0a0;">Cada consulta requereix càlcul manual segons paràmetres</span>
+                    </div>
+
+                    <div class="pain-point">
+                        <strong>Calendaris mensuals</strong><br/>
+                        <span style="color: #a0a0a0;">~20 cursos/mes que cal planificar i enviar manualment a 500-1000 contactes</span>
+                    </div>
+
+                    <div class="pain-point">
+                        <strong>Temps de l'equip invertit</strong><br/>
+                        <span style="color: #a0a0a0;">Hores cada mes en tasques administratives repetitives</span>
+                    </div>
+
+                    <div class="pain-point">
+                        <strong>Resposta lenta</strong><br/>
+                        <span style="color: #a0a0a0;">El client pregunta per pressupost → ha d'esperar</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 50px;">
+                    <p>El problema no és que no ho pugueu fer</p>
+                    <p class="sub">És que esteu perdent temps en coses que podrien ser automàtiques</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: IMPACTO REAL -->
+        <div class="slide" data-slide="2">
+            <div class="slide-number">Impacte / 8</div>
+            <div class="content">
+                <h2>Impacte Real del Temps Invertit</h2>
+                <p class="subtitle">El que costa cada mes</p>
+
+                <div class="kpi-grid" style="margin-top: 50px;">
+                    <div class="kpi-card">
+                        <div class="kpi-number">~20</div>
+                        <div class="kpi-label">Cursos per mes a planificar</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-number">500-1000</div>
+                        <div class="kpi-label">Contactes a qui enviar calendari</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-number">X hores</div>
+                        <div class="kpi-label">Per mes en gestió manual</div>
+                    </div>
+                </div>
+
+                <div style="max-width: 800px; margin: 60px auto;">
+                    <h3>Cada mes que passa:</h3>
+                    <div class="pain-point">Temps de l'equip en tasques repetitives</div>
+                    <div class="pain-point">Clients esperant resposta de pressupostos</div>
+                    <div class="pain-point">Calendari enviat amb retard o errors manuals</div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 50px;">
+                    <p>El cost no és només el temps</p>
+                    <p class="sub">És la fricció amb clients i la càrrega operativa innecessària</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: QUÉ AUTOMATIZAMOS -->
+        <div class="slide" data-slide="3">
+            <div class="slide-number">Solució / 8</div>
+            <div class="content">
+                <h2>Què Podem Automatitzar</h2>
+                <p class="subtitle">Les dues àrees principals</p>
+
+                <div style="max-width: 900px; margin: 40px auto;">
+                    <h3>1. Pressupostos Automatitzats</h3>
+                    <div class="solution-point">
+                        <strong>Formulari intel·ligent</strong><br/>
+                        <span style="color: #a0a0a0;">Client introdueix: nº treballadors, activitat, centres de treball</span>
+                    </div>
+                    <div class="solution-point">
+                        <strong>Càlcul automàtic</strong><br/>
+                        <span style="color: #a0a0a0;">Sistema calcula pressupost segons taula de preus predefinida</span>
+                    </div>
+                    <div class="solution-point">
+                        <strong>PDF + enviament instantani</strong><br/>
+                        <span style="color: #a0a0a0;">Pressupost en PDF enviat automàticament per email</span>
+                    </div>
+
+                    <h3 style="margin-top: 50px;">2. Calendaris Mensuals Automatitzats</h3>
+                    <div class="solution-point">
+                        <strong>Generació des de dades</strong><br/>
+                        <span style="color: #a0a0a0;">Sistema genera calendari complet des dels vostres paràmetres</span>
+                    </div>
+                    <div class="solution-point">
+                        <strong>Revisió humana</strong><br/>
+                        <span style="color: #a0a0a0;">Vosaltres aproveu abans d'enviament (control total)</span>
+                    </div>
+                    <div class="solution-point">
+                        <strong>Enviament massiu automatitzat</strong><br/>
+                        <span style="color: #a0a0a0;">A tots els vostres contactes en un clic</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: CÓMO FUNCIONA PRESUPUESTOS -->
+        <div class="slide" data-slide="4">
+            <div class="slide-number">Pressupostos / 8</div>
+            <div class="content">
+                <h2>Sistema de Pressupostos</h2>
+                <p class="subtitle">Com funciona a la pràctica</p>
+
+                <div style="max-width: 900px; margin: 40px auto;">
+                    <h3>Flux Automàtic:</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Client consulta</strong> → Li envieu link de formulari</li>
+                        <li><strong>Client omple</strong> → Nº treballadors, activitat, centres</li>
+                        <li><strong>Sistema calcula</strong> → Segons taula de preus predefinida</li>
+                        <li><strong>PDF generat</strong> → Amb pressupost personalitzat</li>
+                        <li><strong>Enviament automàtic</strong> → Arriba a l'email del client</li>
+                    </ul>
+
+                    <div class="highlight-box" style="margin-top: 50px;">
+                        <p>De 10-15 minuts de treball manual</p>
+                        <p class="sub">A resposta instantània 24/7</p>
+                    </div>
+
+                    <h3 style="margin-top: 50px;">Alternativa: Consultes per Email/WhatsApp</h3>
+                    <ul class="bullet-list">
+                        <li>Podeu vosaltres mateixos omplir el formulari si el client truca</li>
+                        <li>Link compartible per qualsevol canal</li>
+                        <li>Funciona sense necessitat d'integració amb Prevengos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: CÓMO FUNCIONA CALENDARIOS -->
+        <div class="slide" data-slide="5">
+            <div class="slide-number">Calendaris / 8</div>
+            <div class="content">
+                <h2>Sistema de Calendaris</h2>
+                <p class="subtitle">Com funciona a la pràctica</p>
+
+                <div style="max-width: 900px; margin: 40px auto;">
+                    <h3>Flux Mensual:</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Dades d'entrada</strong> → Pugeu info de cursos del mes (o fem servir paràmetres fixos)</li>
+                        <li><strong>Generació automàtica</strong> → Sistema crea calendari formatat</li>
+                        <li><strong>Revisió humana</strong> → Valideu que tot estigui correcte</li>
+                        <li><strong>Enviament massiu</strong> → A tota la vostra base de dades en un clic</li>
+                    </ul>
+
+                    <div class="highlight-box" style="margin-top: 50px;">
+                        <p>D'hores de treball manual cada mes</p>
+                        <p class="sub">A 10 minuts de revisió + clic d'enviament</p>
+                    </div>
+
+                    <h3 style="margin-top: 50px;">Què Inclou:</h3>
+                    <ul class="bullet-list">
+                        <li>Template professional per al calendari</li>
+                        <li>Sistema de generació des de dades</li>
+                        <li>Configuració de plataforma d'email marketing (si no la teniu)</li>
+                        <li>Enviament a 500-1000 contactes sense problemes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: OPCIONES -->
+        <div class="slide" data-slide="6">
+            <div class="slide-number">Opcions / 8</div>
+            <div class="content">
+                <h2>Opcions</h2>
+                <p class="subtitle">Com podem començar</p>
+
+                <div class="pricing-grid">
+                    <div class="pricing-box">
+                        <div class="pricing-label">Només Pressupostos</div>
+                        <div class="pricing-amount">750€</div>
+                        <div class="pricing-detail">Pagament únic · Llest en 1 setmana</div>
+                        <div class="pricing-detail" style="margin-top: 20px; color: #16a34a;">Sense manteniment mensual</div>
+                        
+                        <ul class="pricing-features">
+                            <li>Formulari automatitzat</li>
+                            <li>Càlcul segons paràmetres</li>
+                            <li>PDF automàtic</li>
+                            <li>Enviament per email</li>
+                            <li>1 sessió de formació</li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-box recommended">
+                        <div class="pricing-label">Pressupostos + Calendaris</div>
+                        <div class="pricing-amount">1.500€</div>
+                        <div class="pricing-detail">Pagament únic · Llest en 2 setmanes</div>
+                        <div class="pricing-amount" style="font-size: 2em; margin-top: 20px;">100€<span style="font-size: 0.5em; color: #808080;">/mes</span></div>
+                        <div class="pricing-detail">Manteniment mensual</div>
+                        
+                        <ul class="pricing-features">
+                            <li>Tot de Pressupostos +</li>
+                            <li>Sistema calendaris automàtic</li>
+                            <li>Configuració email marketing</li>
+                            <li>Enviament massiu mensual</li>
+                            <li>Suport tècnic mensual</li>
+                        </ul>
+
+                        <div style="margin-top: 25px; padding: 15px; background: rgba(22, 163, 74, 0.1); border: 1px solid rgba(22, 163, 74, 0.3);">
+                            <p style="font-size: 0.9em; color: #16a34a; font-weight: 600;">Solució completa</p>
+                            <p style="font-size: 0.8em; color: #a0a0a0; margin-top: 5px;">Automatitza ambdós processos + suport continu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="text-align: center; color: #a0a0a0; margin-top: 40px; font-size: 0.95em;">
+                    Pagament: 50% a l'inici + 50% quan estigui operatiu
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: CIERRE -->
+        <div class="slide" data-slide="7">
+            <div class="slide-number">Decisió / 8</div>
+            <div class="content" style="text-align: center;">
+                <h2>Continuar gestionant manualment</h2>
+                <h2 style="margin-top: 20px;">o</h2>
+                <h2 style="margin-top: 20px;">automatitzar el que consumeix temps</h2>
+
+                <div style="max-width: 700px; margin: 60px auto;">
+                    <p style="color: #a0a0a0; line-height: 2; font-size: 1.1em;">
+                        Cada mes sense això:
+                    </p>
+                    <div class="pain-point" style="margin-top: 30px;">Hores de l'equip en tasques repetitives</div>
+                    <div class="pain-point">Clients esperant pressupostos</div>
+                    <div class="pain-point">Calendari enviat amb retard</div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 60px;">
+                    <p>Què té més sentit?</p>
+                    <p class="sub">Invertir 1-2 setmanes en automatitzar vs continuar perdent temps cada mes</p>
+                </div>
+
+                <div style="margin-top: 80px;">
+                    <p style="color: #808080; font-size: 0.9em;">Magik Consulting</p>
+                    <p style="color: #808080; font-size: 0.9em; margin-top: 10px;">info@magikconsulting.com</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Anterior</button>
+        <div class="nav-dots" id="dots"></div>
+        <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Següent →</button>
+    </div>
+
+    <script>
+        // Generate stars
+        function generateStars() {
+            const container = document.getElementById('stars');
+            const numStars = 100;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        generateStars();
+
+        // Slide navigation
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        // Generate dots
+        const dotsContainer = document.getElementById('dots');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function navigate(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 0 && newSlide < totalSlides) {
+                currentSlide = newSlide;
+                updateSlides();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlides();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Initialize
+        updateSlides();
+    </script>
+</body>
+</html>
